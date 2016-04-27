@@ -48,6 +48,6 @@ An application should in general match its toggle option in cmake.
 
 Details on the two included applications can be found here:
 
-[app/mom](users/app/mom)
+[app/mom](https://github.com/s1hofmann/pipeline_framework/wiki/Users:Applications:mom)
 
-[app/train](users/app/train)
+[app/train](https://github.com/s1hofmann/pipeline_framework/wiki/Users:Applications:train)
