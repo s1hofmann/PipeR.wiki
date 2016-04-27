@@ -65,3 +65,30 @@ Looking at the different path settings one can see the three necessary files nee
 3. A trained model for classification
 
 These three things depend on each other, once the PCA dimension has changed, cluster data and classifier model have to be retrained as well.
+
+## Execution
+
+A simple call to run the **mom** application could look like this:
+
+    user@machine:~/pipeline_build>./pipeline_framework mom -c /path/to/config.json -b /path/to/input/folder
+
+## Result
+
+After the application has finished there will be a new file **summary.xml** in the input directory which summarizes the directory content.
+
+    <?xml version='1.0' encoding='UTF-8'?>
+    <summary folder="$folder_name">
+    <file filename="$image_name">
+        <width>2023</width>
+        <height>1746</height>
+        <niveau>4</niveau>
+        <object>
+             <bbox>1,2,3,4</bbox>
+        </object>
+    </file>
+    <file filename="$image_name">
+        <width>847</width>
+        <height>905</height>
+        <niveau>4</niveau>
+    </file>
+    </summary>
