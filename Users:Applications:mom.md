@@ -47,14 +47,26 @@ An exemplary config file for the **mom** pipeline would look like this:
         "text_pca": {
             "mPath": "/dir/to/pca.yml"
         },
+        "deco_pca": {
+            "mPath": "./deco/rpca.yml"
+        },
         "text_encoding": {
             "mVocabs": ["/dir/to/cluster_0.yml", "/dir/to/cluster_1.yml", "/dir/to/cluster_2.yml"],
+            "mNormStrategies": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"],
+            "mPyramidLevels": 1
+        },
+        "deco_encoding": {
+            "mVocabs": ["./deco/cluster_0.yml", "./deco/cluster_1.yml", "./deco/cluster_2.yml"],
             "mNormStrategies": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"],
             "mPyramidLevels": 1
         },
         "text_classifier": {
             "mClassifierFiles": ["/dir/to/trained_classifier.yml"],
             "mBinary": false
+        },
+        "deco_classifiers": {
+            "mClassifierFiles": ["./deco/niveau1.yml","./deco/niveau2.yml","./deco/niveau3.yml","./deco/niveau4.yml"],
+            "mBinary": false 
         }
     }
 
