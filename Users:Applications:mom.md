@@ -14,11 +14,15 @@ The **mom** application takes the following (optional) command line parameters:
 
 -b _$path_to_folder_: Input folder for batch processing.
 
--o _$octaves_ (OPTIONAL): Octaves of a [Gaussian Pyramid](https://en.wikipedia.org/wiki/Pyramid_(image_processing)#Gaussian_pyramid). The higher the value, the longer processing will take. Higher values might result in increased accuracy.
+-octaves _$octaves_ (OPTIONAL): Octaves of a [Gaussian Pyramid](https://en.wikipedia.org/wiki/Pyramid_(image_processing)#Gaussian_pyramid). The higher the value, the longer processing will take. Higher values might result in increased accuracy.
 
--s _$stages_ (OPTIONAL): Substages of a [Gaussian Pyramid](https://en.wikipedia.org/wiki/Pyramid_(image_processing)#Gaussian_pyramid). The higher the value, the longer processing will take. Higher values might result in increased accuracy.
+-stages _$stages_ (OPTIONAL): Substages of a [Gaussian Pyramid](https://en.wikipedia.org/wiki/Pyramid_(image_processing)#Gaussian_pyramid). The higher the value, the longer processing will take. Higher values might result in increased accuracy.
 
--w _$window_size_ (OPTIONAL): Window size, specifies granularity of classification. The lower the value, the longer processing will take. Lower values might result in increased accuracy.
+-window _$window_size_ (OPTIONAL): Window size, specifies granularity of classification. The lower the value, the longer processing will take. Lower values might result in increased accuracy.
+
+-step _$step_size_ (OPTIONAL): Step size, also influences granularity of classification. The lower the value, the longer processing will take. Lower values might result in increased accuracy.
+
+-thresh _$threshold_ (OPTIONAL): Classification threshold. Floating point classification threshold in range [0,1]. This threshold defaults to 0.5, increasing it might reduce false positives, but could also introduce false negatives. Lowering it will do it just the other way round. Try for your self.
 
 -d (OPTIONAL): Debug mode, more verbose output
 
