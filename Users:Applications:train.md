@@ -24,7 +24,8 @@ The basic usage is as follows:
                                                                                   
 It requires you to specify an output file which will contain the generated label information. If the file arleady exists, the program will notify you and exit. To override existing files, you can pass the -f command line flag.
                                                                                   
-Afterwards, gen\_labels accepts the following optional parameters:    
+Afterwards, gen\_labels accepts the following optional parameters:
+    
     --positives folder1 folder2 ... folderX: A list of directories containing positive samples
     --negatives folder1 folder2 ... folderX: A list of directories containing negative samples    
     --folders folder1 folder2 ... folderX: A list of folders containing both positive and negative samples    
