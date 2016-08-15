@@ -15,12 +15,12 @@ gen\_labels.py supports both ways.
 
 The basic usage is as follows:
 
-    usage: gen\_labels.py [-h] [--positives POSITIVES [POSITIVES ...]]
-                               [--negatives NEGATIVES [NEGATIVES ...]]
-                               [--folders FOLDERS [FOLDERS ...]]
-                               [--prefix PREFIX] 
-                               [-f]
-                               output
+    usage: gen_labels.py [-h] [--positives POSITIVES [POSITIVES ...]]
+                              [--negatives NEGATIVES [NEGATIVES ...]]
+                              [--folders FOLDERS [FOLDERS ...]]
+                              [--prefix PREFIX] 
+                              [-f]
+                              output
                                                                                   
 It requires you to specify an output file which will contain the generated label information. If the file arleady exists, the program will notify you and exit. To override existing files, you can pass the -f command line flag.
                                                                                   
@@ -151,8 +151,10 @@ After clusters and PCA data has been generated after the first run, the
 
     "mRebuildPca": true,
     "mRebuildClusters":true 
+    "mDescriptorLabelFile": "/path/to/descriptors/labelfile_niveauX.dat",
 
 in the global section have to be set to false, to keep data consistent for the remaining training.
+The path to the descriptors labelfile should also be changed, to allow easy re-training.
 Furthermore, the path to the trained classifier has to be changed, as it would be overridden otherwise.
 
     "mClassifierFiles": ["/path/to/save/classifier/niveauX.yml"]
