@@ -15,7 +15,7 @@ In order to build the general framework the following libraries are needed:
 
 **1. Check out the repository**
 
-    user@machine:~>git clone https://github.com/s1hofmann/pipeline_framework.git
+    user@machine:~>git clone git clone https://github.com/s1hofmann/PipeR.git
 
 This will clone the project into the pipeline_framework folder within your user's home.
 
