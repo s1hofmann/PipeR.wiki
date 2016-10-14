@@ -26,6 +26,7 @@ This will clone the project into the pipeline_framework folder within your user'
     user@machine:/~/pipeline_build>ccmake ~/pipeline_framework
 
 Now you can configure the build configuration. If you just want to use the default settings, press (c), (c) and (g) to update the cmake cache, configure the build and finally to generate the build files.
+In case you encounter problems you can try to disactived the USE_TBB parameter in the configuration.
 
 **3. Build**
 
