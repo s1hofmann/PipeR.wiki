@@ -100,11 +100,9 @@ Optionally, you can also hook the pipeline up with a certain feature detection m
             "mNormStrategie": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"]
         },
         "sgd": {
-            "mLambda": 0.0001,
-            "mLearningRate": 0.0001,
-            "mMultiplier": 100,
-            "mEpsilon": 0.0001,
-            "mMaxIterations": 100000,
+            "mLambda": [0.0001],
+            "mLearningRate": [0.0001],
+            "mMultiplier": [100],
             "mClassifierFiles": ["/path/to/save/classifier/sift_pca64_vlad64_sgd_cl.yml"]
         }
     }
