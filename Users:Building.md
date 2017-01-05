@@ -36,14 +36,14 @@ In case you encounter problems you can try to disactived the USE_TBB parameter i
 
 Once everything has been built you can now run the framework.
 
-    user@machine:/~/pipeline_build>./pipeline_framework
+    user@machine:/~/pipeline_build>./piper
     ->No application specified. Aborting.
 
 If you see this output everything should be fine.
 
 To run a specific application, just append its name, e.g.
 
-    user@machine:/~/pipeline_build>./pipeline_framework train
+    user@machine:/~/pipeline_build>./piper train
 
 An application should in general match its toggle option in cmake.
 
