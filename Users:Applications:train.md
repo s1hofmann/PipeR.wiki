@@ -2,7 +2,7 @@
 
 Training of a classifier requires two things:
 
-1. Data
+1. Data (images)
 2. Labels
 
 To create label files, there exists the *gen\_labels.py* Python script in the _utils_ folder.
@@ -24,7 +24,7 @@ The basic usage is as follows:
                                                                                   
 It requires you to specify an output file which will contain the generated label information. If the file arleady exists, the program will notify you and exit. To override existing files, you can pass the -f command line flag.
                                                                                   
-Afterwards, gen\_labels accepts the following optional parameters:
+Afterwards, gen\_labels.py accepts the following optional parameters:
     
     --positives folder1 folder2 ... folderX: A list of directories containing positive samples
     --negatives folder1 folder2 ... folderX: A list of directories containing negative samples    
@@ -62,49 +62,87 @@ Optionally, you can also hook the pipeline up with a certain feature detection m
 ### Example config file *training.json*:
 
     {
-        "global": {
-            "mDebugMode": true,
-            "mPipeLineMode": 0,
-            "mDescriptorDir": "/path/to/descriptors",
-            "mDescriptorLabelFile": "/path/to/descriptors/labelfile.dat",
-            "mMaxDescriptors": 50000,
-            "mRebuildDescriptors": true,
-            "mRebuildPca": true,
-            "mRebuildClusters":true 
-        },
-        "vessel": {
-            "mOctaves": 3,
-            "mStages": 3,
-            "mSigma": 0.04,
-            "mBeta": 10,
-            "mC": 1.6
-        },
-        "sift": {
-            "mBestFeatures": 10,
-            "mOctaves": 3,
-            "mContrastThresh": 0.04,
-            "mEdgeThresh": 10,
-            "mSigma": 1.6,
-            "mAugment": false
-        },
-        "pca": {
-            "mComponents": 64,
-            "mWhitening": true,
-            "mEpsilon": 0.0001,
-            "mPath": "/path/to/save/cluster_data/sift_pca64_vlad64_pca_data.yml"
-        },
-        "vlad": {
-            "mClusters": 64,
-            "mIterations": 400,
-            "mVocabs": ["/path/to/save/cluster_data/sift_pca64_vlad64_0.yml", "/path/to/save/cluster_data/sift_pca64_vlad64_1.yml", "/path/to/save/cluster_data/sift_pca64_vlad64_2.yml"],
-            "mNormStrategie": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"]
-        },
-        "sgd": {
-            "mLambda": [0.0001],
-            "mLearningRate": [0.0001],
-            "mMultiplier": [100],
-            "mClassifierFiles": ["/path/to/save/classifier/sift_pca64_vlad64_sgd_cl.yml"]
-        }
+       	"global" : 
+	{
+		"mDebugMode" : false,
+		"mDescriptorDir" : "./descriptors",
+		"mDescriptorLabelFile" : "./descriptors/labelfile.dat",
+		"mLogFile" : "./trained_cl.log",
+		"mMaxDescriptors" : 15000,
+		"mPipeLineMode" : 0,
+		"mRebuildClusters" : false,
+		"mRebuildDescriptors" : false,
+		"mRebuildPca" : false
+	},
+	"pca" : 
+	{
+		"mComponents" : 64,
+		"mEpsilon" : 0.0001,
+		"mPath" : "./pca_data/pca_data.yml",
+		"mWhitening" : true
+	},
+	"sgd" : 
+	{
+		"mClassifierFiles" : 
+		[
+			"./classifiers/trained_cl.yml"
+		],
+		"mEpsilon" : 0.0001,
+		"mLambdas" : 
+		[
+			9.9999999999999995e-07		],
+		"mLearningRates" : 
+		[
+			0.10000000000000001,
+		],
+		"mLoss" : 
+		[
+			"hinge"
+		],
+		"mMaxIterations" : 100000,
+		"mMultipliers" : 
+		[
+			10.0
+		],
+		"mPlattScale" : true
+	},
+	"sift" : 
+	{
+		"mAugment" : false,
+		"mBestFeatures" : 0,
+		"mContrastThresh" : 0.040000000000000001,
+		"mEdgeThresh" : 10,
+		"mOctaves" : 3,
+		"mSigma" : 1.6000000000000001
+	},
+	"vessel" : 
+	{
+		"mBeta" : 25,
+		"mC" : 0.5,
+		"mOctaves" : 3,
+		"mSigma" : 1,
+		"mStages" : 3,
+		"mThreshold" : 0.29999999999999999
+	},
+	"vlad" : 
+	{
+		"mClusters" : 64,
+		"mIterations" : 1000,
+		"mNormStrategie" : 
+		[
+			"NORM_COMPONENT_L2",
+			"NORM_GLOBAL_L2"
+		],
+		"mPyramidLevels" : 0,
+		"mVocabs" : 
+		[
+			"./cluster_data/cluster_0.yml",
+			"./cluster_data/cluster_1.yml",
+			"./cluster_data/cluster_2.yml",
+			"./cluster_data/cluster_3.yml",
+			"./cluster_data/cluster_4.yml"
+		]
+	}
     }
 
 ## Example training for use with *mom* application
@@ -114,7 +152,7 @@ One for text classification and another four for the different niveaus.
 
 An examplary call to train a text classifier could look like this:
 
-    ./pipeline_framework train -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
+    ./piper train -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
 
 Training a text classifier requires good training samples. 
 Positive samples should really just contain images of valid text parts, cut to the minimum possible size. 
