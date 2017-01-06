@@ -1,8 +1,10 @@
 # Application: optimize
 
-Crossvalidation to estimate a classifier's hyperparameters requires two things:
+Crossvalidation is performed in order to estimate a classifier's hyperparameters.
 
-1. Data
+It should be run before the actual training process and requires two things:
+
+1. Data (images)
 2. Labels
 
 To create label files, there exists the *gen\_labels.py* Python script in the _utils_ folder.
@@ -24,7 +26,7 @@ The basic usage is as follows:
                                                                                   
 It requires you to specify an output file which will contain the generated label information. If the file already exists, the program will notify you and exit. To override existing files, you can pass the -f command line flag.
                                                                                   
-Afterwards, gen\_labels accepts the following optional parameters:
+Afterwards, gen\_labels.py accepts the following optional parameters:
     
     --positives folder1 folder2 ... folderX: A list of directories containing positive samples
     --negatives folder1 folder2 ... folderX: A list of directories containing negative samples    
@@ -36,7 +38,7 @@ A possibly given --folders option will be neglected in this case.
 If neither of the two folders, or just one of them is given, but a --folders option, these folders will be used.
 
 Given all the needed parameters, the tool will create a labelfile containing absolute path to input files and either a 1 for positive samples, or a -1 for negative samples. 
-This labelfile will be used as input to the *train* command.
+This labelfile will be used as input to the *train* and *optimize* commands.
 
 ## *optimize* command
 
@@ -55,7 +57,7 @@ The optimize command takes several (optional) arguments:
     --help OPTIONAL    Explains available command line options.
     --d OPTIONAL       Debug mode
                                                                                                                                   
-It is mandatory for you to pass a config file and a label file to the optimize command, as well as a feature extraction method and a learning algorithm.
+It is mandatory for you to pass a config file and an image label file to the optimize command, as well as a feature extraction method and a learning algorithm.
                                                                                                                                   
 Optionally, you can also hook the pipeline up with a certain feature detection method, add a generic mask for feature extraction, specify an encoding or apply dimensionality reduction.
 
@@ -65,9 +67,9 @@ Optionally, you can also hook the pipeline up with a certain feature detection m
        	"global" : 
 	{
 		"mDebugMode" : false,
-		"mDescriptorDir" : "./niveau1_descriptors",
-		"mDescriptorLabelFile" : "./niveau1_descriptors/labelfile.dat",
-		"mLogFile" : "./niveau1_classifier.log",
+		"mDescriptorDir" : "./descriptors",
+		"mDescriptorLabelFile" : "./descriptors/labelfile.dat",
+		"mLogFile" : "./trained_cl.log",
 		"mMaxDescriptors" : 15000,
 		"mPipeLineMode" : 0,
 		"mRebuildClusters" : false,
@@ -78,14 +80,14 @@ Optionally, you can also hook the pipeline up with a certain feature detection m
 	{
 		"mComponents" : 64,
 		"mEpsilon" : 0.0001,
-		"mPath" : "./pca_data/niveau.yml",
+		"mPath" : "./pca_data/pca_data.yml",
 		"mWhitening" : true
 	},
 	"sgd" : 
 	{
 		"mClassifierFiles" : 
 		[
-			"./classifiers/niveau1_cl.yml"
+			"./classifiers/trained_cl.yml"
 		],
 		"mEpsilon" : 0.0001,
 		"mLambdas" : 
@@ -157,26 +159,27 @@ Optionally, you can also hook the pipeline up with a certain feature detection m
 		"mPyramidLevels" : 0,
 		"mVocabs" : 
 		[
-			"./cluster_data/text_cluster_0.yml",
-			"./cluster_data/text_cluster_1.yml",
-			"./cluster_data/text_cluster_2.yml",
-			"./cluster_data/text_cluster_3.yml",
-			"./cluster_data/text_cluster_4.yml"
+			"./cluster_data/cluster_0.yml",
+			"./cluster_data/cluster_1.yml",
+			"./cluster_data/cluster_2.yml",
+			"./cluster_data/cluster_3.yml",
+			"./cluster_data/cluster_4.yml"
 		]
 	}
     }
 
 ## Crossvalidation
 
-The learning algorithm used in this software provides three tweakable parameters. 
+The learning algorithm used in this software provides four tweakable parameters. 
 By performing a crossvalidation, these values can be optimized to achieve better classification results.
 
 An examplary call to optimize a classifier could look like this:
 
-    ./pipeline_framework optimize -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
+    ./piper optimize -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
 
 The call to perform a crossvalidation basically just requires one to change the application from *train* to *optimize*.
-Given arrays of parameters for __mLambda__, __mLearningRate__ and __mMultiplier__, the crossvalidation will performm an exhaustive search over the grid of all possible combinations of parameters.
+Given arrays of parameters for __mLambda__, __mLearningRate__, __mLoss__ and __mMultiplier__, the crossvalidation will performm an exhaustive search over the grid of all possible combinations of parameters. 
+Possible values for the __mLoss__ value are: ["hinge", "hinge2", "l1", "l2", "log"].
 
 To estimate the best parameters, the provided training data will be split in *k* separate datasets, each providing training data and a separate split for testing.
 This procedure is called a __k-fold crossvalidation__, where the parameter k is specified in the config file using the *mFolds* parameters.
@@ -185,4 +188,4 @@ If the parameter is left out, a default value of 5 is used.
 Once the parameters which achieve the best result have been estimated, the application will update the provided JSON config file.
 In the following, a classifier can be trained on the whole dataset by changing the application back to *train*.
 
-    ./pipeline_framework train -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
+    ./piper train -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
