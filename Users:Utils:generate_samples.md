@@ -16,8 +16,8 @@ The following section describes the parameters and the util's usage.
 
     --working_dir WORKING_DIR: Annotation files may contain relative paths which may need an additional working directory.
 
-    --width WIDTH: Sample width. Keep this size when classifying.
-    --height HEIGHT: Sample height. Keep this size when classifying.
+    --width WIDTH: Sample width. Keep this size when classifying. (128 might be a good value to start.)
+    --height HEIGHT: Sample height. Keep this size when classifying. (128 meight be a good value to start.)
 
 ## Requirements
 
