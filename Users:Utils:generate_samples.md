@@ -19,4 +19,4 @@ The following section describes the parameters and the util's usage.
     --width WIDTH: Sample width. Keep this size when classifying.
     --height HEIGHT: Sample height. Keep this size when classifying.
 
-After samples have been generated, a label file needs to be generated using the generate_labels utility.
+After samples have been generated, a label file needs to be generated using the [generate_labels](https://github.com/s1hofmann/PipeR/wiki/Users:Utils:generate_labels) utility.
