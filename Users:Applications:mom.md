@@ -35,43 +35,113 @@ Every pipeline step therefor has an identifier which is used to assign values.
 An exemplary config file for the **mom** pipeline would look like this:
 
     {
-        "global": {
-            "mLogFile": "/dir/to/pipeline.log"
-        },
-        "vessel": {
-            "mOctaves": 3,
-            "mStages": 1,
-            "mSigma": 0.04,
-            "mBeta": 10,
-            "mC": 1.6
-        },
-        "sift": {
-            "mAugment": false
-        },
-        "text_pca": {
-            "mPath": "/dir/to/pca.yml"
-        },
-        "deco_pca": {
-            "mPath": "./deco/rpca.yml"
-        },
-        "text_encoding": {
-            "mVocabs": ["/dir/to/cluster_0.yml", "/dir/to/cluster_1.yml", "/dir/to/cluster_2.yml"],
-            "mNormStrategies": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"],
-            "mPyramidLevels": 1
-        },
-        "deco_encoding": {
-            "mVocabs": ["./deco/cluster_0.yml", "./deco/cluster_1.yml", "./deco/cluster_2.yml"],
-            "mNormStrategies": ["NORM_COMPONENT_L2", "NORM_GLOBAL_L2"],
-            "mPyramidLevels": 1
-        },
-        "text_classifier": {
-            "mClassifierFiles": ["/dir/to/trained_classifier.yml"],
-            "mBinary": false
-        },
-        "deco_classifiers": {
-            "mClassifierFiles": ["./deco/niveau1.yml","./deco/niveau2.yml","./deco/niveau3.yml","./deco/niveau4.yml"],
-            "mBinary": false 
-        }
+	"global" : 
+	{
+		"mDebugMode" : false,
+		"mDescriptorDir" : "./descriptors",
+		"mDescriptorLabelFile" : "./descriptors/labelfile.dat",
+		"mLogFile" : "mom.log",
+		"mMaxDescriptors" : 100000,
+		"mPipeLineMode" : 0,
+		"mRebuildClusters" : true,
+		"mRebuildDescriptors" : true,
+		"mRebuildPca" : true
+	},
+	"dbscan" : 
+	{
+		"mMaxNeighboorhoodSize" : 20,
+		"mMinPoints" : 30
+	},
+	"deco_classifiers" : 
+	{
+		"mClassifierFiles" : 
+		[
+			"./classifiers/niveau1_cl.yml",
+			"./classifiers/niveau2_cl.yml",
+			"./classifiers/niveau3_cl.yml",
+			"./classifiers/niveau4_cl.yml"
+		]
+	},
+	"deco_encoding" : 
+	{
+		"mClusters" : 64,
+		"mIterations" : 500,
+		"mNormStrategie" : 
+		[
+			"NORM_COMPONENT_L2",
+			"NORM_GLOBAL_L2"
+		],
+		"mPyramidLevels" : 0,
+		"mVocabs" : 
+		[
+			"./cluster_data/niveau_cluster_0.yml",
+			"./cluster_data/niveau_cluster_1.yml",
+			"./cluster_data/niveau_cluster_2.yml",
+			"./cluster_data/niveau_cluster_3.yml",
+			"./cluster_data/niveau_cluster_4.yml"
+		]
+	},
+	"deco_pca" : 
+	{
+		"mComponents" : 64,
+		"mEpsilon" : 0.0001,
+		"mPath" : "./pca_data/niveau.yml",
+		"mWhitening" : true
+	},
+	"sift" : 
+	{
+		"mAugment" : true,
+		"mBestFeatures" : 0,
+		"mContrastThresh" : 0.040000000000000001,
+		"mEdgeThresh" : 10,
+		"mOctaves" : 3,
+		"mSigma" : 1.6000000000000001
+	},
+	"text_classifier" : 
+	{
+		"mBinary" : true,
+		"mClassifierFiles" : 
+		[
+			"./classifiers/text_cl.yml"
+		],
+		"mEpsilon" : 0.0001,
+		"mLambda" : 0.0001,
+		"mLearningRate" : 0.0001,
+		"mMaxIterations" : 100000,
+		"mMultiplier" : 100
+	},
+	"text_encoding" : 
+	{
+		"mClusters" : 64,
+		"mIterations" : 500,
+		"mNormStrategie" : 
+		[
+			"NORM_COMPONENT_L2",
+			"NORM_GLOBAL_L2"
+		],
+		"mPyramidLevels" : 1,
+		"mVocabs" : 
+		[
+			"./cluster_data/text_cluster_0.yml",
+			"./cluster_data/text_cluster_1.yml",
+			"./cluster_data/text_cluster_2.yml"
+		]
+	},
+	"text_pca" : 
+	{
+		"mComponents" : 64,
+		"mEpsilon" : 0.0001,
+		"mPath" : "./pca_data/text_rpca.yml",
+		"mWhitening" : true
+	},
+	"vessel" : 
+	{
+		"mBeta" : 25,
+		"mC" : 0.5,
+		"mOctaves" : 1,
+		"mSigma" : 1,
+		"mStages" : 2,
+		"mThreshold" : 
     }
 
 Looking at the different path settings one can see the three necessary files needed by the pipeline:
