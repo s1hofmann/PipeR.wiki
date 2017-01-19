@@ -1,6 +1,6 @@
-# generate_samples
+# generate\_samples
 
-generate_samples is a little Python scripts which aids the process of generating training samples for text classification.
+generate\_samples is a little Python scripts which aids the process of generating training samples for text classification.
 
 It parses a mom annotation file and uses its information to randomly sample snippets of text / non-text images.
 
@@ -18,5 +18,14 @@ The following section describes the parameters and the util's usage.
 
     --width WIDTH: Sample width. Keep this size when classifying.
     --height HEIGHT: Sample height. Keep this size when classifying.
+
+## Requirements
+
+- OpenCV3
+- NumPy
+
+The utility requires an OpenCV3 installation, including its Python bindings. (No matter if version 2.x or 3.x).
+
+It also makes use of NumPy, which should be installed using a tool like `pip` or others.
 
 After samples have been generated, a label file needs to be generated using the [generate_labels](https://github.com/s1hofmann/PipeR/wiki/Users:Utils:generate_labels) utility.
