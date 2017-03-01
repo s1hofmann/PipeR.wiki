@@ -154,7 +154,7 @@ An examplary call to train a text classifier could look like this:
 
     ./piper train -conf training.json -labels ~/image_data/training_labels.dat -fex sift --fdet sift --fmask vessel --red pca --enc vlad -learn sgd
 
-Training a text classifier requires good training samples. 
+Training a text classifier requires good training samples. See the [the wiki page](Users:Utils:generate_samples) for a helper to create these.
 Positive samples should really just contain images of valid text parts, cut to the minimum possible size. 
 Negative samples, on the other hand, should *not* contain any positive text parts!
 
