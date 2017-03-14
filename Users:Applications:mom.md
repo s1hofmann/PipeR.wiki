@@ -156,7 +156,7 @@ These three things depend on each other, once the PCA dimension has changed, clu
 
 A simple call to run the **mom** application could look like this:
 
-    user@machine:~/pipeline_build>./pipeline_framework mom -c /path/to/config.json -b /path/to/input/folder
+    user@machine:~/pipeline_build>./piper mom -c /path/to/config.json -b /path/to/input/folder
 
 ## Result
 
