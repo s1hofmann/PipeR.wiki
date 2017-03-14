@@ -141,7 +141,8 @@ An exemplary config file for the **mom** pipeline would look like this:
 		"mOctaves" : 1,
 		"mSigma" : 1,
 		"mStages" : 2,
-		"mThreshold" : 
+		"mThreshold" : 0.29999999999999999
+         }
     }
 
 Looking at the different path settings one can see the three necessary files needed by the pipeline:
