@@ -8,4 +8,4 @@ Currently there are two applications included.
 
 [app/optimize](https://github.com/s1hofmann/pipeline_framework/wiki/Users:Applications:optimize)
 
-General remark: the --d switch turns on a verbose mode when executing PipeR.
+General remark: the `--d` switch turns on a verbose mode when executing PipeR.
