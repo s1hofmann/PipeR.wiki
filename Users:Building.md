@@ -6,7 +6,7 @@ Disclaimer: This description is based on the two exemplary applications app/mom 
 
 In order to build the general framework the following libraries are needed:
 
-* cmake
+* cmake (with ccmake)
 * gcc
 * OpenCV 3.0.0 (attention! With OpenCV 3.1.0 you will have to do a full install including the libraries as e.g. described at http://tzutalin.blogspot.co.at/2016/01/installing-opencv-310-and-contrib-lib.html)
 * Qt5 (`sudo pacman -S qt5base` or `sudo apt install qt5-default` or whatever your package manager is)
